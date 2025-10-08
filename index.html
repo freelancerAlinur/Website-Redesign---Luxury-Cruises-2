@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SixStarCruises - Luxury Cruise Experiences</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#1e3a8a',
+secondary: '#0f172a'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+.luxury-font {
+font-family: 'Playfair Display', serif;
+}
+.body-font {
+font-family: 'Inter', sans-serif;
+}
+.nav-dropdown {
+opacity: 0;
+visibility: hidden;
+transform: translateY(-10px);
+transition: all 0.3s ease;
+}
+.nav-item:hover .nav-dropdown {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+.hero-overlay {
+background: linear-gradient(135deg, rgba(236, 72, 153, 0.7) 0%, rgba(59, 130, 246, 0.8) 25%, rgba(16, 185, 129, 0.7) 50%, rgba(245, 158, 11, 0.8) 75%, rgba(139, 92, 246, 0.7) 100%);
+animation: colorShift 8s ease-in-out infinite;
+}
+.hero-text-glow {
+text-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 40px rgba(59, 130, 246, 0.2);
+}
+@keyframes colorShift {
+0% { opacity: 0.8; }
+50% { opacity: 0.9; }
+100% { opacity: 0.8; }
+}
+.card-hover {
+transition: all 0.3s ease;
+}
+.card-hover:hover {
+transform: translateY(-8px);
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+.deal-timer {
+background: linear-gradient(45deg, #dc2626, #ef4444);
+}
+.testimonial-card {
+backdrop-filter: blur(10px);
+background: rgba(255, 255, 255, 0.95);
+}
+</style>
+</head>
+<body class="body-font bg-white">
+<!-- Navigation Header -->
+<nav class="w-full bg-white shadow-lg sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex items-center justify-between h-20">
+<!-- Logo -->
+<div class="flex items-center">
+<div class="luxury-font text-3xl font-bold text-primary">SixStarCruises</div>
+</div>
+<!-- Navigation Menu -->
+<div class="hidden lg:flex items-center space-x-8">
+<div class="nav-item relative">
+<a href="#" class="text-gray-800 hover:text-primary font-medium transition-colors">Home</a>
+</div>
+<div class="nav-item relative">
+<a href="#" class="text-gray-800 hover:text-primary font-medium transition-colors flex items-center">
+Cruises
+<i class="ri-arrow-down-s-line ml-1"></i>
+</a>
+<div class="nav-dropdown absolute top-full left-0 mt-2 w-80 bg-white rounded-xl shadow-2xl border p-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-3">
+<img src="https://readdy.ai/api/search-image?query=luxury%20cruise%20ship%20sailing%20through%20crystal%20clear%20Mediterranean%20waters%20with%20elegant%20white%20architecture%20and%20premium%20amenities%20visible%20on%20multiple%20decks%2C%20professional%20photography%2C%20bright%20daylight%2C%20minimal%20background&width=150&height=100&seq=nav1&orientation=landscape" alt="Mediterranean" class="w-full h-20 object-cover rounded-lg">
+<a href="#" class="block text-sm font-medium text-gray-800 hover:text-primary">Mediterranean</a>
+</div>
+<div class="space-y-3">
+<img src="https://readdy.ai/api/search-image?query=luxury%20cruise%20ship%20in%20pristine%20Caribbean%20waters%20with%20tropical%20islands%20in%20background%2C%20premium%20vessel%20with%20elegant%20design%2C%20turquoise%20waters%2C%20professional%20photography&width=150&height=100&seq=nav2&orientation=landscape" alt="Caribbean" class="w-full h-20 object-cover rounded-lg">
+<a href="#" class="block text-sm font-medium text-gray-800 hover:text-primary">Caribbean</a>
+</div>
+</div>
+</div>
+</div>
+<div class="nav-item relative">
+<a href="#" class="text-gray-800 hover:text-primary font-medium transition-colors">Deals</a>
+</div>
+<div class="nav-item relative">
+<a href="#" class="text-gray-800 hover:text-primary font-medium transition-colors">About</a>
+</div>
+<div class="nav-item relative">
+<a href="#" class="text-gray-800 hover:text-primary font-medium transition-colors">Contact</a>
+</div>
+</div>
+<!-- Booking Hotline -->
+<div class="flex items-center space-x-4">
+<div class="text-right hidden md:block">
+<div class="text-sm text-gray-600">Booking Hotline</div>
+<div class="font-semibold text-primary">+44 20 7123 4567</div>
+</div>
+<button class="bg-primary text-white px-6 py-3 !rounded-button font-medium hover:bg-blue-800 transition-colors whitespace-nowrap">
+Book Now
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden" style="background-image: url('https://readdy.ai/api/search-image?query=breathtaking%20luxury%20cruise%20ship%20sailing%20through%20pristine%20azure%20waters%20at%20golden%20hour%2C%20elegant%20white%20vessel%20with%20multiple%20decks%20and%20premium%20amenities%2C%20sophisticated%20maritime%20luxury%2C%20professional%20photography%2C%20cinematic%20lighting%2C%20left%20side%20has%20subtle%20gradient%20overlay%20for%20text%20placement&width=1920&height=1080&seq=hero1&orientation=landscape'); background-size: cover; background-position: center;">
+<div class="hero-overlay absolute inset-0" style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.7) 0%, rgba(59, 130, 246, 0.8) 25%, rgba(16, 185, 129, 0.7) 50%, rgba(245, 158, 11, 0.8) 75%, rgba(139, 92, 246, 0.7) 100%);"></div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-6">
+<div class="max-w-2xl">
+<h1 class="luxury-font text-6xl font-bold text-white mb-6 leading-tight hero-text-glow">
+Experience Unparalleled Luxury at Sea
+</h1>
+<p class="text-xl text-white/95 mb-8 leading-relaxed hero-text-glow">
+Discover the world's most exclusive cruise experiences with SixStarCruises. From Mediterranean elegance to Caribbean paradise, embark on a journey of ultimate sophistication.
+</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-gradient-to-r from-pink-500 to-violet-500 text-white px-8 py-4 !rounded-button font-semibold hover:from-pink-600 hover:to-violet-600 transition-all duration-300 transform hover:scale-105 shadow-lg whitespace-nowrap">
+Explore Cruises
+</button>
+<button class="bg-gradient-to-r from-emerald-500 to-blue-500 text-white px-8 py-4 !rounded-button font-semibold hover:from-emerald-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-105 shadow-lg whitespace-nowrap">
+View Deals
+</button>
+</div>
+</div>
+</div>
+<!-- Search Widget -->
+<div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-2xl w-full max-w-4xl mx-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+<div class="relative">
+<input type="text" placeholder="Where to?" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+<i class="ri-map-pin-line absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Departure</label>
+<div class="relative">
+<input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Guests</label>
+<div class="relative">
+<select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm pr-8">
+<option>2 Guests</option>
+<option>1 Guest</option>
+<option>3 Guests</option>
+<option>4+ Guests</option>
+</select>
+</div>
+</div>
+<div class="flex items-end">
+<button class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-blue-800 transition-colors whitespace-nowrap">
+Search Cruises
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Cruise Experiences -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="luxury-font text-4xl font-bold text-gray-900 mb-4">Featured Luxury Experiences</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Handpicked premium cruise experiences designed for the most discerning travelers</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=luxury%20cruise%20ship%20deck%20with%20infinity%20pool%20overlooking%20Mediterranean%20coastline%2C%20elegant%20passengers%20enjoying%20premium%20amenities%2C%20sophisticated%20design%2C%20crystal%20clear%20waters%2C%20professional%20cruise%20photography&width=400&height=250&seq=exp1&orientation=landscape" alt="Mediterranean Elegance" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
+Premium
+</div>
+</div>
+<div class="p-6">
+<h3 class="luxury-font text-2xl font-semibold text-gray-900 mb-3">Mediterranean Elegance</h3>
+<p class="text-gray-600 mb-4">Experience the charm of the Mediterranean with visits to Monaco, Barcelona, and the French Riviera aboard our flagship vessel.</p>
+<div class="flex items-center justify-between mb-4">
+<div class="text-2xl font-bold text-primary">£3,299</div>
+<div class="text-sm text-gray-500">7 nights</div>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-medium hover:bg-blue-800 transition-colors whitespace-nowrap">
+View Details
+</button>
+</div>
+</div>
+<div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=luxury%20cruise%20ship%20sailing%20through%20turquoise%20Caribbean%20waters%20with%20tropical%20islands%2C%20premium%20vessel%20with%20elegant%20white%20architecture%2C%20paradise%20setting%2C%20professional%20maritime%20photography&width=400&height=250&seq=exp2&orientation=landscape" alt="Caribbean Paradise" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 left-4 bg-secondary text-white px-3 py-1 rounded-full text-sm font-medium">
+Exclusive
+</div>
+</div>
+<div class="p-6">
+<h3 class="luxury-font text-2xl font-semibold text-gray-900 mb-3">Caribbean Paradise</h3>
+<p class="text-gray-600 mb-4">Discover pristine beaches and crystal-clear waters while enjoying world-class service and gourmet dining experiences.</p>
+<div class="flex items-center justify-between mb-4">
+<div class="text-2xl font-bold text-primary">£2,899</div>
+<div class="text-sm text-gray-500">10 nights</div>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-medium hover:bg-blue-800 transition-colors whitespace-nowrap">
+View Details
+</button>
+</div>
+</div>
+<div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=luxury%20cruise%20ship%20navigating%20through%20dramatic%20Norwegian%20fjords%20with%20snow-capped%20mountains%2C%20premium%20vessel%20with%20sophisticated%20design%2C%20majestic%20Nordic%20landscape%2C%20professional%20cruise%20photography&width=400&height=250&seq=exp3&orientation=landscape" alt="Nordic Adventure" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+Adventure
+</div>
+</div>
+<div class="p-6">
+<h3 class="luxury-font text-2xl font-semibold text-gray-900 mb-3">Nordic Adventure</h3>
+<p class="text-gray-600 mb-4">Navigate through breathtaking fjords and witness the Northern Lights in ultimate comfort and luxury.</p>
+<div class="flex items-center justify-between mb-4">
+<div class="text-2xl font-bold text-primary">£4,199</div>
+<div class="text-sm text-gray-500">12 nights</div>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-medium hover:bg-blue-800 transition-colors whitespace-nowrap">
+View Details
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Deals Section -->
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="luxury-font text-4xl font-bold text-gray-900 mb-4">Exclusive Limited-Time Offers</h2>
+<p class="text-xl text-gray-600">Exceptional savings on our most sought-after luxury cruise experiences</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="relative bg-gradient-to-r from-primary to-blue-600 rounded-2xl overflow-hidden text-white">
+<img src="https://readdy.ai/api/search-image?query=luxury%20cruise%20ship%20at%20sunset%20with%20golden%20lighting%2C%20elegant%20vessel%20with%20premium%20amenities%2C%20sophisticated%20maritime%20setting%2C%20warm%20golden%20hour%20photography%2C%20professional%20cruise%20imagery&width=600&height=400&seq=deal1&orientation=landscape" alt="Early Bird Special" class="absolute inset-0 w-full h-full object-cover opacity-30">
+<div class="relative z-10 p-8">
+<div class="deal-timer inline-block px-4 py-2 rounded-full text-sm font-medium mb-4">
+Limited Time Offer
+</div>
+<h3 class="luxury-font text-3xl font-bold mb-4">Early Bird Special</h3>
+<p class="text-lg mb-6 opacity-90">Book 6 months in advance and save up to 40% on select Mediterranean cruises</p>
+<div class="flex items-center justify-between mb-6">
+<div>
+<div class="text-sm opacity-75 line-through">From £3,299</div>
+<div class="text-3xl font-bold">From £1,979</div>
+</div>
+<div class="text-right">
+<div class="text-sm opacity-75">Ends in</div>
+<div class="text-xl font-semibold">15 days</div>
+</div>
+</div>
+<button class="bg-white text-primary px-6 py-3 !rounded-button font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap">
+Book Now
+</button>
+</div>
+</div>
+<div class="relative bg-gradient-to-r from-secondary to-gray-800 rounded-2xl overflow-hidden text-white">
+<img src="https://readdy.ai/api/search-image?query=luxury%20cruise%20ship%20suite%20interior%20with%20premium%20furnishings%2C%20elegant%20bedroom%20with%20ocean%20view%2C%20sophisticated%20design%2C%20high-end%20amenities%2C%20professional%20hospitality%20photography&width=600&height=400&seq=deal2&orientation=landscape" alt="Suite Upgrade" class="absolute inset-0 w-full h-full object-cover opacity-30">
+<div class="relative z-10 p-8">
+<div class="bg-yellow-500 inline-block px-4 py-2 rounded-full text-sm font-medium mb-4 text-black">
+Complimentary Upgrade
+</div>
+<h3 class="luxury-font text-3xl font-bold mb-4">Suite Upgrade Included</h3>
+<p class="text-lg mb-6 opacity-90">Enjoy a complimentary suite upgrade on all Caribbean bookings made this month</p>
+<div class="flex items-center justify-between mb-6">
+<div>
+<div class="text-sm opacity-75">Suite Value</div>
+<div class="text-3xl font-bold">£1,200</div>
+</div>
+<div class="text-right">
+<div class="text-sm opacity-75">Your Price</div>
+<div class="text-xl font-semibold text-green-400">FREE</div>
+</div>
+</div>
+<button class="bg-white text-secondary px-6 py-3 !rounded-button font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap">
+Claim Offer
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Destination Showcase -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="luxury-font text-4xl font-bold text-gray-900 mb-4">Explore Premium Destinations</h2>
+<p class="text-xl text-gray-600">Discover the world's most exclusive ports and hidden gems</p>
+</div>
+<div class="relative">
+<div class="bg-white rounded-2xl overflow-hidden shadow-lg" style="background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png'); background-size: cover; background-position: center; height: 500px;">
+<div class="absolute inset-0 bg-black/20"></div>
+<div class="relative z-10 h-full flex items-center justify-center">
+<div class="text-center text-white">
+<h3 class="luxury-font text-3xl font-bold mb-4">Interactive Route Explorer</h3>
+<p class="text-lg mb-6">Click on any destination to explore detailed itineraries</p>
+<button class="bg-white text-primary px-6 py-3 !rounded-button font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap">
+Explore Routes
+</button>
+</div>
+</div>
+</div>
+<!-- Destination Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+<div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+<i class="ri-ship-line text-white text-xl"></i>
+</div>
+<h4 class="luxury-font text-xl font-semibold mb-2">Mediterranean</h4>
+<p class="text-gray-600 mb-4">15 Premium Ports</p>
+<a href="#" class="text-primary font-medium hover:underline">Explore Routes →</a>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+<div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mb-4">
+<i class="ri-sun-line text-white text-xl"></i>
+</div>
+<h4 class="luxury-font text-xl font-semibold mb-2">Caribbean</h4>
+<p class="text-gray-600 mb-4">22 Tropical Islands</p>
+<a href="#" class="text-primary font-medium hover:underline">Explore Routes →</a>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+<div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mb-4">
+<i class="ri-mountain-line text-white text-xl"></i>
+</div>
+<h4 class="luxury-font text-xl font-semibold mb-2">Northern Europe</h4>
+<p class="text-gray-600 mb-4">18 Historic Cities</p>
+<a href="#" class="text-primary font-medium hover:underline">Explore Routes →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="luxury-font text-4xl font-bold text-gray-900 mb-4">What Our Guests Say</h2>
+<p class="text-xl text-gray-600">Exceptional experiences from our valued travelers</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="testimonial-card rounded-2xl p-8 shadow-lg">
+<div class="flex items-center mb-4">
+<div class="flex text-yellow-400">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+<p class="text-gray-700 mb-6 italic">"The Mediterranean cruise exceeded all expectations. The service was impeccable, and every detail was perfectly orchestrated. Truly a six-star experience."</p>
+<div class="flex items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-semibold">
+ES
+</div>
+<div class="ml-4">
+<div class="font-semibold text-gray-900">Elizabeth Sterling</div>
+<div class="text-sm text-gray-600">London, UK</div>
+</div>
+</div>
+</div>
+<div class="testimonial-card rounded-2xl p-8 shadow-lg">
+<div class="flex items-center mb-4">
+<div class="flex text-yellow-400">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+<p class="text-gray-700 mb-6 italic">"Outstanding luxury cruise experience. The suite was magnificent, dining was world-class, and the staff anticipated our every need. Highly recommended."</p>
+<div class="flex items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-semibold">
+JM
+</div>
+<div class="ml-4">
+<div class="font-semibold text-gray-900">James Morrison</div>
+<div class="text-sm text-gray-600">Edinburgh, Scotland</div>
+</div>
+</div>
+</div>
+<div class="testimonial-card rounded-2xl p-8 shadow-lg">
+<div class="flex items-center mb-4">
+<div class="flex text-yellow-400">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+<p class="text-gray-700 mb-6 italic">"The Caribbean voyage was absolutely magical. From the moment we boarded to our departure, everything was flawless. We're already planning our next cruise."</p>
+<div class="flex items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-semibold">
+SC
+</div>
+<div class="ml-4">
+<div class="font-semibold text-gray-900">Sarah Chen</div>
+<div class="text-sm text-gray-600">Manchester, UK</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="py-20 bg-gradient-to-r from-primary to-blue-600">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<h2 class="luxury-font text-4xl font-bold text-white mb-4">Stay Informed About Exclusive Offers</h2>
+<p class="text-xl text-white/90 mb-8">Be the first to know about new itineraries, special promotions, and luxury cruise experiences</p>
+<div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+<input type="email" placeholder="Enter your email address" class="flex-1 px-6 py-4 rounded-lg border-none focus:ring-2 focus:ring-white focus:outline-none text-gray-900">
+<button class="bg-white text-primary px-8 py-4 !rounded-button font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap">
+Subscribe
+</button>
+</div>
+<p class="text-sm text-white/75 mt-4">Join over 50,000 luxury travelers. Unsubscribe anytime.</p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-secondary text-white py-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Company Info -->
+<div>
+<div class="luxury-font text-2xl font-bold mb-6">SixStarCruises</div>
+<p class="text-gray-300 mb-6">Experience the pinnacle of luxury cruising with our carefully curated voyages to the world's most exclusive destinations.</p>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+<i class="ri-twitter-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+<i class="ri-instagram-line"></i>
+</a>
+</div>
+</div>
+<!-- Quick Links -->
+<div>
+<h3 class="font-semibold text-lg mb-6">Quick Links</h3>
+<ul class="space-y-3">
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Our Fleet</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Destinations</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Special Offers</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Travel Insurance</a></li>
+</ul>
+</div>
+<!-- Customer Service -->
+<div>
+<h3 class="font-semibold text-lg mb-6">Customer Service</h3>
+<ul class="space-y-3">
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Booking Support</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">FAQ</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Terms & Conditions</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+</ul>
+</div>
+<!-- Contact Info -->
+<div>
+<h3 class="font-semibold text-lg mb-6">Contact Information</h3>
+<div class="space-y-4">
+<div class="flex items-start">
+<i class="ri-phone-line mt-1 mr-3 text-primary"></i>
+<div>
+<div class="font-medium">+44 20 7123 4567</div>
+<div class="text-sm text-gray-300">24/7 Booking Hotline</div>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-mail-line mt-1 mr-3 text-primary"></i>
+<div>
+<div class="font-medium">info@sixstarcruises.co.uk</div>
+<div class="text-sm text-gray-300">General Inquiries</div>
+</div>
+</div>
+<div class="flex items-start">
+<i class="ri-map-pin-line mt-1 mr-3 text-primary"></i>
+<div>
+<div class="font-medium">London Office</div>
+<div class="text-sm text-gray-300">123 Luxury Lane, Mayfair<br>London W1K 5AB, UK</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+<div class="text-gray-300 text-sm">
+© 2025 SixStarCruises. All rights reserved.
+</div>
+<div class="flex items-center space-x-6 mt-4 md:mt-0">
+<div class="flex items-center space-x-2">
+<i class="ri-visa-fill text-2xl"></i>
+<i class="ri-mastercard-fill text-2xl"></i>
+<i class="ri-paypal-fill text-2xl"></i>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script id="navigation-interactions">
+document.addEventListener('DOMContentLoaded', function() {
+const navItems = document.querySelectorAll('.nav-item');
+navItems.forEach(item => {
+const dropdown = item.querySelector('.nav-dropdown');
+if (dropdown) {
+let timeout;
+item.addEventListener('mouseenter', () => {
+clearTimeout(timeout);
+dropdown.style.opacity = '1';
+dropdown.style.visibility = 'visible';
+dropdown.style.transform = 'translateY(0)';
+});
+item.addEventListener('mouseleave', () => {
+timeout = setTimeout(() => {
+dropdown.style.opacity = '0';
+dropdown.style.visibility = 'hidden';
+dropdown.style.transform = 'translateY(-10px)';
+}, 150);
+});
+}
+});
+});
+</script>
+<script id="search-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const searchButton = document.querySelector('.bg-primary.text-white.py-3');
+const searchInputs = document.querySelectorAll('input, select');
+if (searchButton) {
+searchButton.addEventListener('click', function() {
+const destination = searchInputs[0].value;
+const departure = searchInputs[1].value;
+const guests = searchInputs[2].value;
+if (!destination || !departure) {
+alert('Please fill in destination and departure date');
+return;
+}
+console.log('Searching cruises:', { destination, departure, guests });
+});
+}
+});
+</script>
+<script id="card-animations">
+document.addEventListener('DOMContentLoaded', function() {
+const cards = document.querySelectorAll('.card-hover');
+cards.forEach(card => {
+card.addEventListener('mouseenter', function() {
+this.style.transform = 'translateY(-8px)';
+this.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.25)';
+});
+card.addEventListener('mouseleave', function() {
+this.style.transform = 'translateY(0)';
+this.style.boxShadow = '';
+});
+});
+});
+</script>
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    window.shareKey = 'JindfDHkDqpOAL6C4fs3mg';
+    window.host = 
+</script>
+</body>
+</html>
